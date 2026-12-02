@@ -299,7 +299,7 @@ GameObject:
   - component: {fileID: 1254304687571049172}
   - component: {fileID: 6855516304788068915}
   - component: {fileID: 6921959562370936910}
-  - component: {fileID: 4861098265130028002}
+  - component: {fileID: -6610743511862692383}
   m_Layer: 0
   m_Name: AtterrisseurAvant - Cylindre-2 CAURA AMORTIZERA-1 (1)
   m_TagString: Untagged
@@ -641,7 +641,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
---- !u!114 &4861098265130028002
+--- !u!114 &-6610743511862692383
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -650,7 +650,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2478301223911603782}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Script: {fileID: 11500000, guid: 25f7d6f3d19b0524d9be4bc50efbc19a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
@@ -674,9 +674,9 @@ MonoBehaviour:
   SyncRotAngleX: 1
   SyncRotAngleY: 1
   SyncRotAngleZ: 1
-  SyncScaleX: 1
-  SyncScaleY: 1
-  SyncScaleZ: 1
+  SyncScaleX: 0
+  SyncScaleY: 0
+  SyncScaleZ: 0
   PositionThreshold: 0.001
   RotAngleThreshold: 0.01
   ScaleThreshold: 0.01
@@ -687,6 +687,7 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+  isServerAuthoritative: 0
 --- !u!1 &2708483885333859961
 GameObject:
   m_ObjectHideFlags: 0

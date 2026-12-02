@@ -134,7 +134,7 @@ GameObject:
   - component: {fileID: 5094057820386965295}
   - component: {fileID: 2520897976381712434}
   - component: {fileID: 6148289551908847135}
-  - component: {fileID: -1199819077243961448}
+  - component: {fileID: 7918683439524207481}
   m_Layer: 0
   m_Name: AtterrisseurAvant - Fut-2 ZAVRTANJ 2-1
   m_TagString: Untagged
@@ -468,7 +468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
---- !u!114 &-1199819077243961448
+--- !u!114 &7918683439524207481
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -477,11 +477,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8526691581857705852}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Script: {fileID: 11500000, guid: 25f7d6f3d19b0524d9be4bc50efbc19a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
-  NetworkTransformExpanded: 0
+  NetworkTransformExpanded: 1
   AutoOwnerAuthorityTickOffset: 1
   PositionInterpolationType: 0
   RotationInterpolationType: 0
@@ -514,3 +514,4 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+  isServerAuthoritative: 0
