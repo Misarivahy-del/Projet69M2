@@ -11,6 +11,7 @@ public class NetworkSpawnedItem : NetworkBehaviour
     private Rigidbody rb;
     private XRGrabInteractable grabInteractable;
     private bool grabbedLocally = false;
+    private bool isSnapped = false;
 
     private NetworkVariable<float> netScaleMultiplier = new NetworkVariable<float>(1f);
     private NetworkVariable<bool> netIsFrozen = new NetworkVariable<bool>(false);
@@ -21,7 +22,7 @@ public class NetworkSpawnedItem : NetworkBehaviour
         rb = GetComponent<Rigidbody>();
         grabInteractable = GetComponent<XRGrabInteractable>();
 
-        // Empêche XRGrabInteractable de mémoriser et réappliquer l'échelle réduite du spawner
+        // EmpÃªche XRGrabInteractable de mÃ©moriser et rÃ©appliquer l'Ã©chelle rÃ©duite du spawner
         grabInteractable.trackScale = false;
 
         originalScale = transform.localScale;
@@ -60,13 +61,34 @@ public class NetworkSpawnedItem : NetworkBehaviour
         ApplyVisualAndPhysicsState();
     }
 
+    /// <summary>
+    /// Restaure l'Ã©chelle d'origine avant parentage si besoin et verrouille l'Ã©tat contre toute modification ultÃ©rieure.
+    /// </summary>
+    public void MarkAsSnapped()
+    {
+        isSnapped = true;
+        grabbedLocally = true;
+
+        if (transform.parent == null)
+            transform.localScale = originalScale;
+
+        if (IsServer && IsSpawned && !netIsGrabbedOnce.Value)
+        {
+            netIsGrabbedOnce.Value = true;
+            netIsFrozen.Value = false;
+            netScaleMultiplier.Value = 1f;
+        }
+    }
+
     private void ApplyVisualAndPhysicsState()
     {
+        // Une fois assemblÃ©e ou parentÃ©e, SnapZone contrÃ´le l'Ã©chelle et la physique
+        if (isSnapped || transform.parent != null)
+            return;
+
         if (netIsGrabbedOnce.Value || grabbedLocally)
         {
-            // Ne modifie plus localScale si la pièce est déjà parentée à un support
-            if (transform.parent == null)
-                transform.localScale = originalScale;
+            transform.localScale = originalScale;
 
             if (rb != null)
             {
@@ -86,11 +108,10 @@ public class NetworkSpawnedItem : NetworkBehaviour
 
     private void OnLocalGrabbed(SelectEnterEventArgs args)
     {
-        if (!IsSpawned) return;
+        if (!IsSpawned || isSnapped || transform.parent != null) return;
 
         grabbedLocally = true;
-        if (transform.parent == null)
-            transform.localScale = originalScale;
+        transform.localScale = originalScale;
 
         if (rb != null)
         {
