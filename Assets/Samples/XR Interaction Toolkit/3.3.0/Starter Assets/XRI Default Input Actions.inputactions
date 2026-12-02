@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "XRI Default Input Actions",
     "maps": [
         {
@@ -1003,7 +1004,7 @@
                 {
                     "name": "",
                     "id": "3bbf9f24-2edd-41b9-8456-683298f1e58c",
-                    "path": "<HandInteraction>{LeftHand}/graspFirm",
+                    "path": "<XRController>{LeftHand}/{GraspFirm}",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1057,30 +1058,8 @@
                 },
                 {
                     "name": "",
-                    "id": "304be843-4b23-45d9-89fa-005ac163d9b9",
-                    "path": "<MetaAimHand>{LeftHand}/pinchStrengthIndex",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Select Value",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "2a4b758a-252a-484c-9a26-438954189c08",
                     "path": "<HandInteraction>{LeftHand}/graspValue",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Select Value",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "bc272ed6-7655-4292-9c21-e5b87bec4350",
-                    "path": "<HandInteraction>{LeftHand}/pinchValue",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
