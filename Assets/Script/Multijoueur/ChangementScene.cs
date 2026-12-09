@@ -30,13 +30,19 @@ public class ChangementScene : NetworkBehaviour
         }
     }
 #endif
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    public void DemandeSceneRPC()
+    {
+        ChangerScene();
+    }
+
     public void ChangerScene()
     {
 
         if (!IsServer || string.IsNullOrEmpty(sceneName))
             return;
 
-        NetworkManager.SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
+        NetworkManager.SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
     }
 
 }
