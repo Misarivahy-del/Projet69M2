@@ -1,14 +1,15 @@
 using UnityEngine;
+using Unity.Netcode;
 
-public class Changementdeposte : MonoBehaviour
+public class Changementdeposte : NetworkBehaviour
 {
     public GameObject posteSuivant;
 
     public void TeleporterJoueur()
     {
-        GameObject joueur = PlayerController.JoueurLocal;
+        NetworkObject localPlayerObject = NetworkManager.Singleton.LocalClient.PlayerObject;
 
-        joueur.transform.position = posteSuivant.transform.position;
+        localPlayerObject.transform.position = posteSuivant.transform.position;
 
     }
 

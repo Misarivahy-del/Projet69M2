@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &42008912231740654
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4165308408536437189}
+  m_Layer: 0
+  m_Name: "Point de t\xE9leportation"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4165308408536437189
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42008912231740654}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0, y: 0, z: 0.811}
+  m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 606523347837294527}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &599679669603959072
 GameObject:
   m_ObjectHideFlags: 0
@@ -763,6 +794,7 @@ GameObject:
   - component: {fileID: 3870377932955585192}
   - component: {fileID: 4446998521640605307}
   - component: {fileID: 1757444202734746334}
+  - component: {fileID: 3943328554967024717}
   m_Layer: 5
   m_Name: Button (1)
   m_TagString: Untagged
@@ -872,6 +904,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3943328554967024717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5931479634085176164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff0ca67e3fc2cd842a089241bdf201fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  posteSuivant: {fileID: 0}
 --- !u!1 &6109925971106571729
 GameObject:
   m_ObjectHideFlags: 0
@@ -884,6 +930,8 @@ GameObject:
   - component: {fileID: 6463876792943769720}
   - component: {fileID: 3722207312417819054}
   - component: {fileID: 2748469427983230181}
+  - component: {fileID: 1402736796786880311}
+  - component: {fileID: 1627479898306132145}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -993,6 +1041,45 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1402736796786880311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6109925971106571729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GlobalObjectIdHash: 0
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &1627479898306132145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6109925971106571729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff0ca67e3fc2cd842a089241bdf201fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowTopMostFoldoutHeaderGroup: 1
+  posteSuivant: {fileID: 0}
 --- !u!1 &7089286476642846404
 GameObject:
   m_ObjectHideFlags: 0
@@ -1517,6 +1604,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 172349923311387998}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 02ddb520558804c24aedbc93560645f7,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4165308408536437189}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5936453366575159600, guid: 02ddb520558804c24aedbc93560645f7,
         type: 3}
