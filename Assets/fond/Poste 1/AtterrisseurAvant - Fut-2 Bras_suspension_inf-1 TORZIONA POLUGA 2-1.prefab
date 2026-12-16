@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 3388885039355657423}
   - component: {fileID: 1437508232420248007}
   - component: {fileID: 8089666743918545936}
-  - component: {fileID: 4054824440800999710}
+  - component: {fileID: -2734291831866902386}
   m_Layer: 0
   m_Name: AtterrisseurAvant - Fut-2 Bras_suspension_inf-1 TORZIONA POLUGA 2-1
   m_TagString: Untagged
@@ -265,14 +265,14 @@ MonoBehaviour:
   GlobalObjectIdHash: 2690850332
   InScenePlacedSourceGlobalObjectIdHash: 211710725
   DeferredDespawnTick: 0
-  Ownership: 1
+  Ownership: 8
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
   DontDestroyWithOwner: 0
-  AutoObjectParentSync: 0
+  AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
 --- !u!114 &3388885039355657423
@@ -350,7 +350,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
---- !u!114 &4054824440800999710
+--- !u!114 &-2734291831866902386
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -359,7 +359,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 827570154804013485}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Script: {fileID: 11500000, guid: 25f7d6f3d19b0524d9be4bc50efbc19a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
@@ -383,9 +383,9 @@ MonoBehaviour:
   SyncRotAngleX: 1
   SyncRotAngleY: 1
   SyncRotAngleZ: 1
-  SyncScaleX: 1
-  SyncScaleY: 1
-  SyncScaleZ: 1
+  SyncScaleX: 0
+  SyncScaleY: 0
+  SyncScaleZ: 0
   PositionThreshold: 0.001
   RotAngleThreshold: 0.01
   ScaleThreshold: 0.01
@@ -396,6 +396,7 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+  isServerAuthoritative: 0
 --- !u!1 &1080333008914266316
 GameObject:
   m_ObjectHideFlags: 0

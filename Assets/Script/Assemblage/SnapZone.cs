@@ -41,7 +41,15 @@ public class SnapZone : NetworkBehaviour
         Transform pointTransform = point.transform;
         Transform zoneTransform = transform;
 
-        // 1. Désactive les composants réseau d'interaction et de transform de la pièce
+        // 0. Active AutoObjectParentSync sur tous les clients (pas uniquement le serveur)
+        // et restaure l'Ã©chelle d'origine avant l'animation et le parentage.
+        if (piece.NetworkObject != null)
+            piece.NetworkObject.AutoObjectParentSync = true;
+
+        if (piece.TryGetComponent(out NetworkSpawnedItem spawnedItem))
+            spawnedItem.MarkAsSnapped();
+
+        // 1. DÃ©sactive les composants rÃ©seau d'interaction et de transform de la piÃ¨ce
         if (piece.TryGetComponent(out NetworkBaseInteractable netInteractable))
             netInteractable.enabled = false;
 
@@ -103,7 +111,7 @@ public class SnapZone : NetworkBehaviour
             rb.constraints = RigidbodyConstraints.FreezeAll;
         }
 
-        // 3. Parentage réseau vers le NetworkObject racine spawné du support
+        // 3. Parentage rÃ©seau vers le NetworkObject racine spawnÃ© du support
         if (IsServer)
         {
             NetworkObject targetParentNetObj = GetValidParentNetworkObject(zoneTransform);
@@ -114,12 +122,12 @@ public class SnapZone : NetworkBehaviour
 
                 if (!success)
                 {
-                    Debug.LogError($"[SnapZone] Échec de TrySetParent de '{piece.name}' vers '{targetParentNetObj.name}' (PieceSpawned={piece.NetworkObject.IsSpawned}, ParentSpawned={targetParentNetObj.IsSpawned}).");
+                    Debug.LogError($"[SnapZone] Ã‰chec de TrySetParent de '{piece.name}' vers '{targetParentNetObj.name}' (PieceSpawned={piece.NetworkObject.IsSpawned}, ParentSpawned={targetParentNetObj.IsSpawned}).");
                 }
             }
             else
             {
-                Debug.LogError($"[SnapZone] Aucun NetworkObject spawné trouvé sur '{zoneTransform.name}' ou ses parents : ajoute un NetworkObject actif à la racine du support !");
+                Debug.LogError($"[SnapZone] Aucun NetworkObject spawnÃ© trouvÃ© sur '{zoneTransform.name}' ou ses parents : ajoute un NetworkObject actif Ã  la racine du support !");
             }
         }
 
