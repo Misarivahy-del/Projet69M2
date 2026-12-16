@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/BasicScene.unity
     guid: bc761d9a86b33554f85fd11bb1f87ba3
   - enabled: 1
+    path: Assets/Scenes/LoadingScreen.unity
+    guid: 3eb15b9769100de4eaf0b25f277679b5
+  - enabled: 1
     path: Assets/Scenes/scene complete.unity
     guid: 89a70be232bc237419356a1e752217c2
   - enabled: 1
