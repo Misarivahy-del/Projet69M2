@@ -56,6 +56,12 @@ namespace XRMultiplayer
 
         void LateUpdate()
         {
+            if (m_Camera == null)
+            {
+                m_Camera = Camera.main;
+                if (m_Camera == null) return;
+            }
+
             UpdateRotation();
             UpdateMinimizedState();
         }

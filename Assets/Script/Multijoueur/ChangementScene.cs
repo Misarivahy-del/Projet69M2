@@ -42,6 +42,15 @@ public class ChangementScene : NetworkBehaviour
         if (!IsServer || string.IsNullOrEmpty(sceneName))
             return;
 
+        var spawnedObjects = new System.Collections.Generic.List<NetworkObject>(NetworkManager.SpawnManager.SpawnedObjectsList);
+        foreach (var netObj in spawnedObjects)
+        {
+            if (netObj != null && netObj.IsSpawned && !netObj.IsPlayerObject)
+            {
+                netObj.Despawn(true);
+            }
+        }
+
         NetworkManager.SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
     }
 
